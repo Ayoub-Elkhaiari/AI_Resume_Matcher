@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile   # must match your real filename
+    ports:
+      - "8000:8000"
+    networks:
+      - ai_resume_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile   # must match your real filename
+    ports:
+      - "8501:8501"
+    environment:
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - ai_resume_net
+
+networks:
+  ai_resume_net:
+    driver: bridge
